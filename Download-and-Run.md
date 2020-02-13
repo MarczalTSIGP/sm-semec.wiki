@@ -89,6 +89,14 @@ $ sudo docker-compose exec app php artisan db:seed
 * The public page url is http://localhost
 * The public page url is http://localhost/admins
 
+**15**. To compile the project sass:
+```
+$ sudo docker-compose exec app npm install
+```
+
+```
+$ sudo docker-compose exec app npm run watch
+```
 
 
 

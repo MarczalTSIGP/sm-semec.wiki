@@ -34,7 +34,7 @@ $ sudo docker run --rm -v $(pwd):/app composer install
 
 **6**. To define permissions on the project directory so that it belongs to your user:
 ```
-$ sudo chown -R $USER:$USER .
+$ sudo chown -R $USER:$USER ~/sm-semec
 ```
 
 **7**. Make a copy of the .env.example file that Laravel includes by default and then rename the copy to .env, which is the file that Laravel hopes to define its environment:

@@ -84,7 +84,12 @@ $ sudo docker-compose exec app php artisan config:clear
 $ sudo docker-compose exec app php artisan db:seed
 ```
 
-**14**. To compile the project sass:
+**14**. To install all packages and libraries:
+```
+$sudo docker-compose exec app composer install
+```
+
+**15**. To compile the project sass:
 ```
 $ sudo docker-compose exec app npm install
 ```
@@ -93,7 +98,7 @@ $ sudo docker-compose exec app npm install
 $ sudo docker-compose exec app npm run watch
 ```
 
-**15**. Access the application in your browser
+**16**. Access the application in your browser
 
 * The public page url is http://localhost
 * The public page url is http://localhost/admins

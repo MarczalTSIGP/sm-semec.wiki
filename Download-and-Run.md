@@ -7,6 +7,7 @@ To run SM locally follow these instructions:
 **1**. Requirements
 - Docker
 - Docker Compose
+- Setup docker without sudo
 
 **2**. Create a new folder and access it:
 ```
@@ -29,7 +30,7 @@ $ cd sm-semec
 **5**. To assemble the directories needed for your Laravel project and avoid the overhead of installing Composer globally:
 
 ```
-$ sudo docker run --rm -v $(pwd):/app composer install
+$ docker run --rm -v $(pwd):/app composer install
 ```
 
 **6**. To define permissions on the project directory so that it belongs to your user:
@@ -47,61 +48,71 @@ $ cp .env.example .env
 ```
 DB_CONNECTION=mysql
 DB_HOST=db
-DB_PORT=3306
+DB_PORT=3307
 DB_DATABASE=sm_semec
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME=sm-semec
+DB_PASSWORD=sm-semec
 ```
 
-**9**. Issue a single command to start all containers, create the volumes, configure and connect the networks:
+**9** Build the app container
+$ docker-compose build --build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -g) app
+
+**Obs.:** If errors occur, setup USER_ID and GROUP_ID manually, example for 1000.
+
+**10**. Issue a single command to start all containers, create the volumes, configure and connect the networks:
 ```
-$ sudo docker-compose up -d
+$ docker-compose up -d
 ```
-**10**. Generate a key for the project:
+**11**. Generate a key for the project:
 ```
 $ docker-compose exec app php artisan key:generate
 ```
 
-**11**. Cache these settings in a file, which will increase the application loading speed:
+**12**. Cache these settings in a file, which will increase the application loading speed:
 ```
-$ sudo docker-compose exec app php artisan config:cache
+$ docker-compose exec app php artisan config:cache
 ```
 
-**12**. To perform the table migrations to the database:
+**13**. To perform the table migrations to the database:
 ```  
-$ sudo docker-compose exec app php artisan migrate
+$ docker-compose exec app php artisan migrate
 ```
 
 **Obs.:** If errors occur, we will run the following commands:
 
 ```          
-$ sudo docker-compose exec app php artisan cache:clear	 
-$ sudo docker-compose exec app php artisan config:clear
+$ docker-compose exec app php artisan cache:clear	 
+$ docker-compose exec app php artisan config:clear
 ```
 
-**13**. Execute the seeds:
+**14**. Execute the seeds:
 ```
-$ sudo docker-compose exec app php artisan db:seed
-```
-
-**14**. To install all packages and libraries:
-```
-$sudo docker-compose exec app composer install
+$ docker-compose exec app php artisan db:seed
 ```
 
-**15**. To compile the project sass:
+**15**. Populate:
 ```
-$ sudo docker-compose exec app npm install
+$ docker-compose exec app php artisan db:seed --class=PopulateSeeder
+```
+
+**16**. To install all packages and libraries:
+```
+$ docker-compose exec app composer install
+```
+
+**17**. To compile the project sass:
+```
+$ docker-compose exec app npm install
 ```
 
 ```
-$ sudo docker-compose exec app npm run watch
+$ docker-compose exec app npm run watch
 ```
 
 **16**. Access the application in your browser
 
 * The public page url is http://localhost
-* The public page url is http://localhost/admins
+* The public page url is http://localhost/admin
 
 
 

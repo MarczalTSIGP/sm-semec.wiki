@@ -106,6 +106,11 @@ $ docker-compose exec app npm install
 ```
 
 ```
+$ docker-compose exec app npm run dev
+```
+
+**Watching Assets For Changes**
+```
 $ docker-compose exec app npm run watch
 ```
 

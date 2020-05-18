@@ -48,7 +48,7 @@ $ cp .env.example .env
 ```
 DB_CONNECTION=mysql
 DB_HOST=db
-DB_PORT=3307
+DB_PORT=3306
 DB_DATABASE=sm_semec
 DB_USERNAME=sm-semec
 DB_PASSWORD=sm-semec

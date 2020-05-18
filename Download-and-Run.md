@@ -55,7 +55,9 @@ DB_PASSWORD=sm-semec
 ```
 
 **9** Build the app container
+```
 $ docker-compose build --build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -g) app
+```
 
 **Obs.:** If errors occur, setup USER_ID and GROUP_ID manually, example for 1000.
 

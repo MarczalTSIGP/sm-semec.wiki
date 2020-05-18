@@ -76,9 +76,9 @@ Label:
    ```
 
 1. Set up deploy.php
-   ```
-   [deploy.php](https://gist.github.com/dmarczal/029475759c5481612441a3819fa1d504)
-   ```
+
+   [Example of deploy.php](https://gist.github.com/dmarczal/029475759c5481612441a3819fa1d504)
+
 
 1. Allow deployer access server by ssh through container
    - Create .ssh folder and copy your private key
@@ -231,6 +231,6 @@ Label:
    - Change APP_URL to https on shared/.env
    - Reload config
       ```
-     (s)$ docker-compose exec -w /var/www/current app php artisan config:cache
+     (s)$ docker-compose exec app php vendor/bin/dep deploy:config:cache production -vvv
       ```  
 1. Access your app [https://semec.tsi.pro.br](https://semec.tsi.pro.br)

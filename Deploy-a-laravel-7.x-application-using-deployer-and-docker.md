@@ -220,7 +220,7 @@ Label:
 
 1. Setup SSL (https)
 
-   - Based on [https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04](How To Secure Nginx with Let's Encrypt)
+   - Based on [How To Secure Nginx with Let's Encrypt](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04)
       ```
       (s)$ sudo add-apt-repository ppa:certbot/certbot
       (s)$ sudo apt-get update

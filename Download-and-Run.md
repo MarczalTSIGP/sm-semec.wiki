@@ -94,7 +94,7 @@ $ docker-compose exec app php artisan db:seed
 
 **15**. Populate:
 ```
-$ docker-compose exec app php artisan db:seed --class=PopulateSeeder
+$ docker-compose exec app php artisan populate
 ```
 
 **16**. To install all packages and libraries:
